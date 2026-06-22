@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useAppStore } from "@/context/AppStore";
-import { getOutreachFlagReasons } from "@/lib/accountHealth";
+import { getOutreachFlagReasons, getOutreachSummary } from "@/lib/accountHealth";
 import { AccountLink } from "@/components/shared/AccountLink";
 import {
   HealthMetricBadges,
@@ -39,6 +39,7 @@ export function OutreachQueue() {
           <ul className="space-y-3">
             {accounts.map((account) => {
               const flagReasons = getOutreachFlagReasons(account);
+              const summary = getOutreachSummary(account);
               return (
                 <li
                   key={account.id}
@@ -58,9 +59,11 @@ export function OutreachQueue() {
                       ))}
                     </div>
                   </div>
-                  <p className="text-xs text-muted-foreground mt-2">
-                    {account.risks[0]}
-                  </p>
+                  {summary && (
+                    <p className="text-xs text-muted-foreground mt-2">
+                      {summary}
+                    </p>
+                  )}
                   <div className="mt-3">
                     <HealthMetricBars account={account} />
                   </div>

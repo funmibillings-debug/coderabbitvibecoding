@@ -27,3 +27,14 @@ export function getOutreachFlagReasons(account: Account): string[] {
 
   return reasons;
 }
+
+/** One-line context for outreach cards; avoids empty/undefined when risks are missing. */
+export function getOutreachSummary(account: Account): string | undefined {
+  if (account.risks.length > 0) {
+    return account.risks[0];
+  }
+  if (account.adoptionScore < ADOPTION_THRESHOLD && account.adoptionDetail) {
+    return account.adoptionDetail;
+  }
+  return undefined;
+}

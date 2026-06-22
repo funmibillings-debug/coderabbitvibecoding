@@ -60,33 +60,48 @@ function GongCallItem({
 
   return (
     <li className={`rounded-md border overflow-hidden ${borderClass}`}>
-      <button
-        type="button"
-        onClick={onToggle}
-        className={`w-full text-left p-3 flex items-start justify-between gap-2 cursor-pointer transition-colors ${hoverClass}`}
+      <div
+        className={`p-3 transition-colors ${hoverClass}`}
       >
-        <div className="min-w-0">
-          <p className="font-medium text-sm">{call.title}</p>
-          <div className="flex items-center gap-2 mt-1 flex-wrap">
-            <AccountLink
-              accountId={call.accountId}
-              name={getAccountName(call.accountId)}
-            />
-            <Badge
-              variant={isAtRisk ? "destructive" : "success"}
-              className="text-xs"
+        <div className="flex items-start justify-between gap-2">
+          <div className="min-w-0 flex-1">
+            <button
+              type="button"
+              onClick={onToggle}
+              aria-expanded={isExpanded}
+              className="font-medium text-sm text-left cursor-pointer w-full"
             >
-              {isAtRisk ? call.sentiment : "expansion opportunity"}
-            </Badge>
-            <span className="text-xs text-muted-foreground">{call.date}</span>
+              {call.title}
+            </button>
+            <div className="flex items-center gap-2 mt-1 flex-wrap">
+              <AccountLink
+                accountId={call.accountId}
+                name={getAccountName(call.accountId)}
+              />
+              <Badge
+                variant={isAtRisk ? "destructive" : "success"}
+                className="text-xs"
+              >
+                {isAtRisk ? call.sentiment : "expansion opportunity"}
+              </Badge>
+              <span className="text-xs text-muted-foreground">{call.date}</span>
+            </div>
           </div>
+          <button
+            type="button"
+            onClick={onToggle}
+            aria-expanded={isExpanded}
+            aria-label={`${isExpanded ? "Collapse" : "Expand"} ${call.title}`}
+            className="shrink-0 text-muted-foreground cursor-pointer rounded-sm p-0.5 hover:text-foreground"
+          >
+            {isExpanded ? (
+              <ChevronUp className="h-4 w-4" />
+            ) : (
+              <ChevronDown className="h-4 w-4" />
+            )}
+          </button>
         </div>
-        {isExpanded ? (
-          <ChevronUp className="h-4 w-4 shrink-0 text-muted-foreground" />
-        ) : (
-          <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground" />
-        )}
-      </button>
+      </div>
 
       {isExpanded && (
         <div className={`px-3 pb-3 space-y-3 border-t pt-3 ${dividerClass}`}>
